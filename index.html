@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f3">
+<title>מי בתמונה</title>
+<style>
+    :root{color-scheme:light;--paper:#f6f6f3;--ink:#1d2022;--muted:#666b6f;--line:#dedfda;--accent:#315fc4;--camera:#202426;--soft:#e9ece7;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:5px}button:disabled{cursor:wait;opacity:.5}svg{display:block;flex-shrink:0}button svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .page{max-width:504px;margin:0 auto;padding:32px;min-height:100svh}.app{width:100%;padding:0 0 20px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.identity{display:flex;align-items:center;gap:12px}.logo{width:34px;height:34px;color:var(--ink)}h1{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:0;font-weight:700}.subtitle{color:var(--muted);font-size:14px;margin:5px 0 0}.badge{font-size:13px;border:1px solid #ced1c9;padding:4px 9px;border-radius:6px;color:#575f58;white-space:nowrap}
+    .viewfinder{position:relative;width:100%;aspect-ratio:1;background:var(--camera);border-radius:var(--radius);overflow:hidden;color:#fff;isolation:isolate}.viewfinder>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.viewfinder>img[hidden]{display:none}.view-top{position:absolute;top:19px;right:21px;left:21px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#e1e4df;z-index:1}.camera-label{display:flex;gap:7px;align-items:center}.camera-label svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}.live-status{font-size:13px;background:#ffffff16;border:1px solid #ffffff24;padding:3px 8px;border-radius:4px}.frame{position:absolute;inset:68px;pointer-events:none}.corner{position:absolute;width:26px;height:26px;border-color:#d9ded5;border-style:solid;border-width:0;opacity:.65}.tr{right:0;top:0;border-top-width:2px;border-right-width:2px;border-top-right-radius:8px}.tl{left:0;top:0;border-top-width:2px;border-left-width:2px;border-top-left-radius:8px}.br{right:0;bottom:0;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:8px}.bl{left:0;bottom:0;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:8px}.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px;text-align:center}.face-symbol{width:70px;height:88px;fill:none;stroke:#7a8380;stroke-width:1.25;margin-bottom:16px}.placeholder p{font-size:16px;letter-spacing:.1px;margin:0;color:#e1e5de}.placeholder small{font-size:14px;color:#9ca59f;margin-top:6px}.view-bottom{position:absolute;bottom:18px;right:20px;left:20px;text-align:center;color:#b6beb8;font-size:13px}.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.active{animation:flash .25s ease-out}.activity{position:absolute;inset:0;background:#171b1cc9;display:grid;place-items:center;font-size:16px}.activity[hidden]{display:none}.spinner{display:inline-block;width:18px;height:18px;border:2px solid #ffffff50;border-top-color:#fff;border-radius:50%;vertical-align:middle;margin-left:8px;animation:spin .7s linear infinite}
+    .controls{display:grid;grid-template-columns:1fr 86px 1fr;align-items:center;margin:23px 0 20px}.secondary{border:0;background:transparent;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;justify-self:center;min-width:68px;min-height:66px;border-radius:9px}.secondary:hover{background:#e7e9e3}.shutter{width:76px;height:76px;border-radius:50%;background:transparent;border:1.5px solid #9ca29b;padding:5px;position:relative;justify-self:center}.shutter:before{content:"";display:block;width:100%;height:100%;background:var(--ink);border-radius:50%;transition:transform .15s,background .15s}.shutter:hover:before{background:#353b3d}.shutter:active:before{transform:scale(.92)}.shutter svg{position:absolute;top:27px;left:27px;width:21px;height:21px;color:#fff}.file-input{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.live-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:0 0 20px;gap:16px}.live-copy{display:flex;align-items:center;gap:9px;font-size:15px}.live-copy small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.live-copy svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}.switch{position:relative;display:block;width:43px;height:26px;flex-shrink:0}.switch input{opacity:0;width:100%;height:100%;margin:0;position:absolute;z-index:2;cursor:pointer}.switch-track{position:absolute;inset:0;border-radius:30px;background:#c7cbc4;transition:background .2s;pointer-events:none}.switch-track:after{content:"";width:20px;height:20px;position:absolute;top:3px;right:3px;background:white;border-radius:50%;transition:transform .2s}.switch input:checked+.switch-track{background:var(--accent)}.switch input:checked+.switch-track:after{transform:translateX(-17px)}.switch:focus-within{outline:3px solid var(--accent);outline-offset:4px;border-radius:30px}
+    .result{padding:20px 0 18px;min-height:122px}.result-label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}.result-label:before{content:"";width:5px;height:5px;border-radius:50%;background:#888e85}.result-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:3px}.result h2{font-size:31px;letter-spacing:-.6px;line-height:1.35;margin:0;font-weight:600}.result.empty h2{font-size:23px;color:#6d746d;letter-spacing:-.3px}.confidence{direction:ltr;font-size:27px;letter-spacing:-1px;font-variant-numeric:tabular-nums}.result-note{font-size:14px;color:var(--muted);margin:3px 0 0}.meter{height:3px;background:#e0e3dd;border-radius:2px;margin-top:14px;overflow:hidden}.meter-fill{height:100%;background:var(--accent);width:0;transition:width .35s}.test-button{font-size:14px;display:flex;align-items:center;gap:7px;padding:8px 0;background:none;border:0;color:var(--muted);min-height:42px}.test-button svg{width:15px;height:15px;transition:transform .2s}.test-button[aria-expanded="true"] svg{transform:rotate(180deg)}.probabilities{margin-top:5px;padding:12px 0;border-top:1px solid var(--line)}.probabilities[hidden]{display:none}.probability{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.probability b{direction:ltr;font-family:ui-monospace,monospace;font-size:14px;font-weight:400}.privacy{border-top:1px solid var(--line);padding-top:12px;margin:8px 0 0;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.privacy svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}.notice{color:#6c716b;font-size:13px;margin:10px 0 0}.toast{min-height:21px;font-size:13px;color:var(--accent);margin:8px 0 0}.hidden{display:none!important}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+    @media(max-width:680px){.page{display:block;min-height:100svh;max-width:470px;padding:24px 22px 10px}.frame{inset:59px}.top{margin-bottom:20px}h1{font-size:24px}.controls{margin-top:18px;margin-bottom:17px}.result{min-height:116px}.privacy{font-size:13px}.app{padding-bottom:max(0px,env(safe-area-inset-bottom))}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  
+[hidden]{display:none!important}
+.viewfinder>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.start-camera{margin-top:16px;position:relative;z-index:2;color:#1d2022;background:#f6f6f3;border:0;padding:10px 18px;border-radius:7px;font-size:15px;min-height:44px}
+.model-panel,.app-error{padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin-bottom:18px;font-size:14px;line-height:1.7}
+.model-panel p,.app-error p{margin:5px 0 0}.panel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.text-action{background:none;border:1px solid #ccd1c7;border-radius:6px;padding:8px 12px;font-size:14px;min-height:42px}.text-action:hover{background:#e9ece5}.model-panel pre,.app-error pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7;max-height:180px;overflow:auto}.model-panel details,.app-error details{margin-top:10px}.app-error{margin-top:12px;border-color:#bd756b}.demo-warning{padding:10px 12px;border:1px solid #b8c5df;border-radius:7px;color:#274675;font-size:14px}.frame{z-index:1}.placeholder{z-index:1}.view-top,.view-bottom{z-index:2}.activity{z-index:3}.view-bottom{pointer-events:none}.live-row input:disabled+.switch-track{opacity:.5}.probability{gap:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="icon-flip" viewBox="0 0 24 24"><path d="M6 7H4V3M4 7a9 9 0 0 1 15-2M18 17h2v4m0-4a9 9 0 0 1-15 2"/><path d="M9 8h6v8H9z"/></symbol>
+  <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></symbol>
+  <symbol id="icon-live" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M2 8V5a3 3 0 0 1 3-3h3m8 0h3a3 3 0 0 1 3 3v3M2 16v3a3 3 0 0 0 3 3h3m8 0h3a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M8 5 10 3h4l2 2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</defs></svg>
+<main class="page">
+  <section class="app" aria-label="האפליקציה מי בתמונה">
+    <header class="top"><div class="identity"><svg class="logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M13 5H8a3 3 0 0 0-3 3v5m18-8h5a3 3 0 0 1 3 3v5M5 23v5a3 3 0 0 0 3 3h5m18-8v5a3 3 0 0 1-3 3h-5" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.8"/></svg><div><h1>מי בתמונה</h1><p class="subtitle" id="subtitle">זיהוי תמונות במכשיר שלך</p></div></div><span class="badge" id="badge">טוען</span></header>
+    <section class="model-panel" id="model-panel" aria-live="polite"><strong id="load-title">טוען את המודל</strong><p id="load-description">בפעם הראשונה יורדים גם קובצי מנוע הזיהוי. זה עשוי לקחת כמה רגעים.</p><div class="panel-actions"><button id="retry" class="text-action" type="button" hidden>נסה שוב</button><button id="demo" class="text-action" type="button" hidden>פתח הדגמה ללא מודל</button></div><details id="load-details" hidden><summary>פרטי שגיאה</summary><pre id="load-error"></pre></details></section>
+    <p class="demo-warning" id="demo-warning" hidden>מצב הדגמה — כל תוצאות הזיהוי מדומות.</p>
+    <div class="viewfinder" id="viewfinder" aria-label="עינית ריבועית. כל התמונה שבריבוע נשלחת למודל.">
+      <video id="video" muted playsinline hidden></video><img id="chosen-image" alt="התמונה שנבחרה לזיהוי" hidden>
+      <div class="view-top"><span class="camera-label"><svg viewBox="0 0 24 24"><use href="#icon-camera"/></svg><span id="camera-name">מצלמה אחורית</span></span><span class="live-status" id="view-state">צילום רגיל</span></div>
+      <div class="placeholder" id="placeholder"><svg class="face-symbol" viewBox="0 0 70 88" aria-hidden="true"><path d="M15 39V28a20 20 0 0 1 40 0v11c0 16-9 28-20 28S15 55 15 39Z"/><path d="M15 35c-8-3-6 15 2 15m38-15c8-3 6 15-2 15M27 65l-3 9-17 8m36-17 3 9 17 8M26 34h2m14 0h2m-10 2-2 10h5m-10 7c5 3 11 3 16 0"/></svg><p id="placeholder-title">הפנים במרכז הריבוע</p><small id="placeholder-note">אפשר גם לבחור תמונה מהגלריה.</small><button type="button" class="start-camera" id="start-camera" disabled>הפעל מצלמה</button></div>
+      <div class="frame" aria-hidden="true"><span class="corner tr"></span><span class="corner tl"></span><span class="corner br"></span><span class="corner bl"></span></div>
+      <div class="view-bottom" id="view-bottom">התמונה אינה נשמרת</div><div class="activity" id="activity" hidden><span><span class="spinner"></span>מזהה…</span></div>
+    </div>
+    <div class="controls"><button class="secondary" id="flip" type="button" aria-label="החלף למצלמה הקדמית" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-flip"/></svg><span>החלף מצלמה</span></button><button class="shutter" id="capture" type="button" aria-label="צלם וזהה" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-camera"/></svg></button><button class="secondary" id="choose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-image"/></svg><span>בחר תמונה</span></button><input type="file" id="file-input" class="file-input" accept="image/*" aria-label="בחר תמונה מהגלריה"></div>
+    <div class="live-row"><label class="live-copy" for="live"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-live"/></svg><span>זיהוי רציף<small id="live-description">מזהה אוטומטית, בלי ללחוץ</small></span></label><label class="switch"><input id="live" type="checkbox" aria-describedby="live-description" disabled><span class="switch-track"></span></label></div>
+    <section class="result empty" id="result" role="status" aria-live="polite" aria-atomic="true"><div class="result-label" id="result-label">עוד אין תוצאה</div><div class="result-line"><h2 id="result-name">מי עומד מולכם?</h2><span class="confidence" id="confidence"></span></div><p class="result-note" id="result-note">הפעילו מצלמה או בחרו תמונה.</p><div class="meter" id="meter" hidden><div class="meter-fill" id="meter-fill"></div></div></section>
+    <button class="test-button" id="test-button" type="button" aria-expanded="false" aria-controls="probabilities">מצב בדיקה<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><div class="probabilities" id="probabilities" hidden><div id="probability-rows">ההסתברויות יופיעו אחרי הזיהוי הראשון.</div><p class="notice">סף „לא בטוח” ניסיוני: 70%. ייקבע סופית בבדיקות המודל.</p><p class="notice">ביטחון גבוה אינו מבטיח שהאדם נמצא במודל.</p></div>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"/></svg>התמונות נשארות במכשיר. אין שמירה או היסטוריה.</p><p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <section class="app-error" id="app-error" role="alert" hidden><strong id="error-title"></strong><p id="error-help"></p><details><summary>פרטי שגיאה</summary><pre id="error-detail"></pre></details><button type="button" id="dismiss-error" class="text-action">סגור</button></section>
+    <noscript>כדי להפעיל את האפליקציה צריך לאפשר JavaScript בדפדפן.</noscript>
+  </section>
+</main>
+
+<!-- ============ FIXED TECHNICAL BLOCK (tested): copy as is ============ -->
+<script type="importmap">
+{ "imports": {
+  "@litertjs/core": "https://cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/dist/index.js",
+  "@litertjs/wasm-utils": "https://cdn.jsdelivr.net/npm/@litertjs/wasm-utils@2.6.0/dist/index.js"
+} }
+</script>
+<script type="module">
+import { loadLiteRt, loadAndCompile, Tensor } from "@litertjs/core";
+
+let engine = null, model = null, labels = [], SIZE = 160;
+
+// Loads the engine (about 11 MB, once) and the two files that sit next to index.html.
+async function loadModel(modelUrl = "model.tflite", labelsUrl = "labels.json") {
+  engine = engine || loadLiteRt("https://cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/wasm/");
+  await engine;                                                      // the engine loads only once
+  model = await loadAndCompile(modelUrl, { accelerator: "wasm" });
+  const shape = Array.from(model.getInputDetails()[0].shape);       // e.g. [1, 160, 160, 3]
+  if (shape[0] !== 1) throw new Error("model.tflite has input " + JSON.stringify(shape) + "; export it again with the export cell (batch of 1)");
+  SIZE = shape[1];
+  labels = (await (await fetch(labelsUrl)).json()).labels;
+  return labels;
+}
+
+// source: <video> (live camera), <img> or <canvas>. Returns [{label, prob}], highest first.
+async function predict(source) {
+  const w = source.videoWidth || source.naturalWidth || source.width;
+  const h = source.videoHeight || source.naturalHeight || source.height;
+  if (!model) throw new Error("call loadModel() first");
+  if (!w || !h) throw new Error("the image or the camera is not ready yet");
+  const side = Math.min(w, h);                                       // CONTRACT 1: the center square, never stretched
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = SIZE;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(source, (w - side) / 2, (h - side) / 2, side, side, 0, 0, SIZE, SIZE);
+  const rgba = ctx.getImageData(0, 0, SIZE, SIZE).data;
+  const x = new Float32Array(SIZE * SIZE * 3);                       // CONTRACT 2: RGB 0-255, NO division by 255
+  for (let i = 0, j = 0; i < rgba.length; i += 4) { x[j++] = rgba[i]; x[j++] = rgba[i + 1]; x[j++] = rgba[i + 2]; }
+  const input = new Tensor(x, [1, SIZE, SIZE, 3]);
+  const outputs = await model.run(input);
+  const probs = Array.from(outputs[0].toTypedArray());
+  input.delete(); outputs.forEach(t => t.delete());
+  return probs.map((p, i) => ({ label: labels[i], prob: p }))       // CONTRACT 3: the order of labels.json
+              .sort((a, b) => b.prob - a.prob);
+}
+
+// Starts the camera in a <video>. facing: "user" (front) or "environment" (back).
+async function startCamera(video, facing = "user") {
+  if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+  video.srcObject = await navigator.mediaDevices.getUserMedia({ audio: false,
+    video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 1280 } } });
+  video.muted = true; video.playsInline = true; video.setAttribute("playsinline", "");
+  await video.play();
+}
+
+// Phones have no console: show every error on the screen.
+function showError(msg) {
+  let box = document.getElementById("error-box");
+  if (!box) { box = document.createElement("pre"); box.id = "error-box";
+    box.style.cssText = "position:fixed;bottom:0;left:0;right:0;max-height:40%;overflow:auto;margin:0;padding:8px;background:#b00020;color:#fff;font:12px monospace;direction:ltr;z-index:9999";
+    document.body.appendChild(box); }
+  box.textContent += String(msg) + "\n";
+}
+window.addEventListener("error", e => showError(e.message));
+window.addEventListener("unhandledrejection", e => showError(e.reason && (e.reason.stack || e.reason.message) || e.reason));
+
+window.FaceApp = { loadModel, predict, startCamera, showError };
+window.dispatchEvent(new Event("faceapp-ready"));
+</script>
+<!-- ============ END OF FIXED TECHNICAL BLOCK ============ -->
+<script type="module">
+// UI only. All actual preprocessing and inference stay in Shai's unchanged block.
+const $ = id => document.getElementById(id);
+const CONFIDENCE_THRESHOLD = 0.70; // provisional; decide using the actual face model.
+const HEBREW_NAMES = { dan: 'דן', yonatan: 'יונתן', eitan: 'איתן', asaf: 'אסף', cats: 'חתול', dogs: 'כלב' };
+let labels = [], ready = false, demoMode = false, loading = false;
+let facing = 'environment', sourceType = null, busy = false, cameraBusy = false;
+let generation = 0, liveTimer = null, imageUrl = null, selection = 0, demoIndex = 0;
+let toastTimer = null;
+const displayName = label => HEBREW_NAMES[label] || label;
+const video = $('video');
+const photo = $('chosen-image');
+
+function toast(message) {
+  $('toast').textContent = message;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 4500);
+}
+function showError(title, help, error) {
+  $('error-title').textContent = title;
+  $('error-help').textContent = help;
+  $('error-detail').textContent = String(error?.message || error || '');
+  $('app-error').hidden = false;
+}
+function updateControls() {
+  $('start-camera').disabled = !ready || cameraBusy;
+  $('flip').disabled = !ready || cameraBusy;
+  $('capture').disabled = !ready || busy || cameraBusy || (!sourceType && !demoMode);
+  $('live').disabled = !ready || cameraBusy;
+}
+function clearResult(message = 'הפעילו מצלמה או בחרו תמונה.') {
+  $('result').classList.add('empty');
+  $('result-label').textContent = 'עוד אין תוצאה';
+  $('result-name').textContent = 'מי עומד מולכם?';
+  $('confidence').textContent = '';
+  $('result-note').textContent = message;
+  $('meter').hidden = true;
+  $('meter-fill').style.width = '0';
+  $('probability-rows').textContent = 'ההסתברויות יופיעו אחרי הזיהוי הראשון.';
+}
+function renderResult(predictions) {
+  const best = predictions[0];
+  const uncertain = best.prob < CONFIDENCE_THRESHOLD;
+  $('result').classList.remove('empty');
+  $('result-label').textContent = demoMode ? 'תוצאת הדגמה — מדומה' : 'תוצאת הזיהוי';
+  $('result-name').textContent = uncertain ? 'לא בטוח' : displayName(best.label);
+  $('confidence').textContent = uncertain ? '' : (best.prob * 100).toFixed(1) + '%';
+  $('result-note').textContent = demoMode ? 'דוגמה בלבד — לא הופעל מודל זיהוי.' : uncertain ? 'נסה שוב מול המצלמה.' : 'הביטחון של המודל בתוצאה';
+  $('meter').hidden = false;
+  $('meter-fill').style.width = (best.prob * 100) + '%';
+  const rows = labels.map(label => {
+    const row = document.createElement('div'); row.className = 'probability';
+    const name = document.createElement('span'); name.textContent = displayName(label);
+    const value = document.createElement('b'); value.textContent = predictions.find(p => p.label === label).prob.toFixed(4);
+    row.append(name, value); return row;
+  });
+  $('probability-rows').replaceChildren(...rows);
+}
+function stopLive() {
+  clearTimeout(liveTimer); liveTimer = null;
+  $('live').checked = false;
+  $('view-state').textContent = 'צילום רגיל';
+}
+function stopCamera() {
+  video.srcObject?.getTracks().forEach(track => track.stop());
+  video.srcObject = null; video.hidden = true;
+}
+function showPlaceholder(title, note) {
+  $('placeholder-title').textContent = title;
+  $('placeholder-note').textContent = note;
+  $('placeholder').classList.remove('hidden');
+}
+async function useCamera() {
+  if (!ready || cameraBusy) return false;
+  cameraBusy = true; const requestGeneration = ++generation; selection++;
+  clearResult('הכניסו פנים לריבוע ולחצו על צילום.');
+  updateControls();
+  try {
+    if (!window.isSecureContext) throw new Error('HTTPS_REQUIRED');
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('CAMERA_UNAVAILABLE');
+    await waitForEngine();
+    if (requestGeneration !== generation || document.hidden) return false;
+    await window.FaceApp.startCamera(video, facing);
+    if (requestGeneration !== generation || document.hidden) { stopCamera(); return false; }
+    photo.hidden = true; sourceType = 'video'; video.hidden = false;
+    // Preview orientation only; CSS does not affect pixels sent to the model.
+    video.style.transform = facing === 'user' ? 'scaleX(-1)' : 'none';
+    $('placeholder').classList.add('hidden');
+    $('app-error').hidden = true;
+    $('camera-name').textContent = 'מצלמה ' + (facing === 'environment' ? 'אחורית' : 'קדמית');
+    $('flip').setAttribute('aria-label', facing === 'environment' ? 'החלף למצלמה הקדמית' : 'החלף למצלמה האחורית');
+    $('view-bottom').textContent = demoMode ? 'מצב הדגמה — תוצאות מדומות' : 'הפנים במרכז הריבוע';
+    return true;
+  } catch (error) {
+    stopCamera(); sourceType = null;
+    const denied = error.name === 'NotAllowedError' || error.name === 'SecurityError';
+    showPlaceholder('המצלמה אינה פעילה', 'אפשר לבחור תמונה מהגלריה או לנסות שוב.');
+    showError('לא ניתן לפתוח מצלמה', denied ? 'אפשרו גישה למצלמה בהגדרות האתר ונסו שוב, או בחרו תמונה.' : 'פתחו ב-Chrome בסמסונג או ב-Safari באייפון, דרך כתובת HTTPS. אפשר גם לבחור תמונה.', error);
+    return false;
+  } finally { cameraBusy = false; updateControls(); }
+}
+// Match the notebook's Pillow BILINEAR resize before the unchanged teacher block.
+// Canvas downsampling uses a different filter on some browsers.
+function notebookInput(source) {
+  const width = source.videoWidth || source.naturalWidth || source.width;
+  const height = source.videoHeight || source.naturalHeight || source.height;
+  const side = Math.min(width, height), size = 160;
+  const input = document.createElement('canvas'); input.width = input.height = side;
+  const ctx = input.getContext('2d', {willReadFrequently:true});
+  ctx.drawImage(source, (width-side)/2, (height-side)/2, side, side, 0, 0, side, side);
+  const pixels = ctx.getImageData(0,0,side,side).data;
+  const weights = Array.from({length:size}, (_, i) => {
+    const scale = side/size, support = Math.max(scale,1), center = (i+0.5)*scale;
+    const start = Math.max(0, Math.floor(center-support+0.5));
+    const end = Math.min(side, Math.floor(center+support+0.5));
+    const values = []; let total = 0;
+    for (let j=start; j<end; j++) { const w=Math.max(0,1-Math.abs((j+0.5-center)/support)); values.push(w); total+=w; }
+    return {start, values:values.map(w=>Math.round(w/total*4194304))};
+  });
+  const horizontal = new Uint8Array(side*size*3);
+  for (let y=0;y<side;y++) for(let x=0;x<size;x++) for(let c=0;c<3;c++) {
+    const w=weights[x]; let sum=2097152;
+    for(let k=0;k<w.values.length;k++) sum+=pixels[(y*side+w.start+k)*4+c]*w.values[k];
+    horizontal[(y*size+x)*3+c]=Math.min(255,Math.max(0,Math.floor(sum/4194304)));
+  }
+  const output = document.createElement('canvas'); output.width=output.height=size;
+  const outCtx=output.getContext('2d'), image=outCtx.createImageData(size,size);
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+    const w=weights[y];
+    for(let c=0;c<3;c++) {
+      let sum=2097152;
+      for(let k=0;k<w.values.length;k++) sum+=horizontal[((w.start+k)*size+x)*3+c]*w.values[k];
+      image.data[(y*size+x)*4+c]=Math.min(255,Math.max(0,Math.floor(sum/4194304)));
+    }
+    image.data[(y*size+x)*4+3]=255;
+  }
+  outCtx.putImageData(image,0,0); return output;
+}
+function scheduleLive() {
+  clearTimeout(liveTimer);
+  if ($('live').checked && !document.hidden) liveTimer = setTimeout(() => { void identify(); }, 650);
+}
+async function identify() {
+  if (!ready || cameraBusy || document.hidden) return;
+  if (busy) { scheduleLive(); return; }
+  if (!sourceType && !demoMode) { toast('הפעילו מצלמה או בחרו תמונה.'); return; }
+  busy = true;
+  const token = generation;
+  const live = $('live').checked;
+  if (!live) $('activity').hidden = false;
+  updateControls();
+  try {
+    let predictions;
+    if (demoMode) {
+      const p = [0.9432, 0.0814, 0.5627][demoIndex++ % 3];
+      predictions = [{label:'dan',prob:p},{label:'yonatan',prob:1-p}].sort((a,b) => b.prob-a.prob);
+    } else {
+      const source = sourceType === 'image' ? photo : video;
+      if (sourceType === 'video' && (video.readyState < 2 || !video.videoWidth)) throw new Error('המצלמה עדיין אינה מוכנה. נסו שוב בעוד רגע.');
+      predictions = await window.FaceApp.predict(notebookInput(source));
+      if (predictions.length !== labels.length || predictions.some(p => typeof p.label !== 'string' || !Number.isFinite(p.prob))) throw new Error('אי-התאמה בין model.tflite לבין labels.json. יש לייצא ולהחליף את שניהם יחד.');
+    }
+    if (token === generation && !document.hidden) renderResult(predictions);
+  } catch (error) {
+    if (token === generation) {
+      stopLive();
+      clearResult('לא התקבלה תוצאה. נסו שוב או בחרו תמונה אחרת.');
+      showError('הזיהוי לא הושלם', 'בדקו שהתמונה נטענה וששני קובצי המודל הגיעו מאותו ייצוא.', error);
+    }
+  } finally { busy = false; $('activity').hidden = true; updateControls(); scheduleLive(); }
+}
+function waitForEngine() {
+  if (window.FaceApp) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const finish = () => { clearTimeout(timer); resolve(); };
+    const timer = setTimeout(() => { window.removeEventListener('faceapp-ready', finish); reject(new Error('מנוע הזיהוי לא נטען. בדקו חיבור לאינטרנט ורעננו את הדף.')); }, 15000);
+    window.addEventListener('faceapp-ready', finish, { once:true });
+  });
+}
+async function loadModel() {
+  if (loading) return;
+  loading = true; ready = false; demoMode = false; generation++; stopLive(); stopCamera(); sourceType = null;
+  $('demo-warning').hidden = true;
+  $('model-panel').hidden = false;
+  $('load-title').textContent = 'טוען את המודל';
+  $('load-description').textContent = 'בודק את קובצי המודל…';
+  $('load-details').hidden = true; $('retry').hidden = true; $('demo').hidden = true;
+  $('badge').textContent = 'טוען';
+  showPlaceholder('הפנים במרכז הריבוע', 'אפשר גם לבחור תמונה מהגלריה.');
+  clearResult(); updateControls();
+  try {
+    if (location.protocol === 'file:') throw new Error('פתחו דרך שרת מקומי או GitHub Pages, ולא בלחיצה כפולה על index.html.');
+    const response = await fetch('labels.json?v=fine-tuned-2026', {cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if (!response.ok) throw new Error('חסר labels.json?v=fine-tuned-2026 ליד index.html. חלצו את שני הקבצים מתוך קובץ הייצוא של שי.');
+    const info = await response.json();
+    if (!Array.isArray(info.labels) || info.labels.length < 2 || info.labels.some(label => typeof label !== 'string') || new Set(info.labels).size !== info.labels.length) throw new Error('labels.json?v=fine-tuned-2026 אינו מכיל רשימת מחלקות תקינה. השתמשו בקובץ מתא הייצוא.');
+    const modelResponse = await fetch('model.tflite?v=fine-tuned-2026', {method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if (!modelResponse.ok) throw new Error('חסר model.tflite?v=fine-tuned-2026 ליד index.html. חלצו את שני הקבצים מתוך קובץ הייצוא של שי.');
+    $('load-description').textContent = 'מוריד את המנוע וטוען את המודל. בפעם הראשונה יורדים כ-20MB.';
+    await waitForEngine();
+    labels = await window.FaceApp.loadModel("model.tflite?v=fine-tuned-2026", "labels.json?v=fine-tuned-2026");
+    if (labels.length !== info.labels.length || labels.some((label,index) => label !== info.labels[index])) throw new Error('קובץ התוויות השתנה בזמן הטעינה. רעננו ונסו שוב.');
+    ready = true; $('model-panel').hidden = true;
+    const training = labels.length === 2 && labels.includes('cats') && labels.includes('dogs');
+    $('badge').textContent = training ? 'מודל תרגול' : 'מוכן';
+    $('subtitle').textContent = training ? 'בודקים את החיבור עם חתולים וכלבים' : 'זיהוי תמונות במכשיר שלך';
+    toast('המודל מוכן. הפעילו מצלמה או בחרו תמונה.');
+  } catch (error) {
+    $('load-title').textContent = 'לא ניתן לטעון את המודל';
+    $('load-description').textContent = 'בתיקיית האפליקציה צריכים להיות model.tflite?v=fine-tuned-2026 ו-labels.json?v=fine-tuned-2026. אפשר בינתיים לפתוח הדגמה עם תוצאות מדומות.';
+    $('load-error').textContent = String(error?.message || error);
+    $('load-details').hidden = false; $('load-details').open = true;
+    $('retry').hidden = false; $('demo').hidden = false;
+    $('badge').textContent = 'לא מחובר';
+  } finally { loading = false; updateControls(); }
+}
+$('start-camera').addEventListener('click', () => { void useCamera(); });
+$('capture').addEventListener('click', () => { void identify(); });
+$('flip').addEventListener('click', async () => {
+  const resume = $('live').checked; clearTimeout(liveTimer);
+  facing = facing === 'environment' ? 'user' : 'environment';
+  if (await useCamera()) { $('live').checked = resume; if (resume) { $('view-state').textContent = 'זיהוי רציף'; void identify(); } }
+  else stopLive();
+});
+$('live').addEventListener('change', async () => {
+  if (!$('live').checked) { stopLive(); generation++; return; }
+  if (sourceType !== 'video' && !demoMode) {
+    const opened = await useCamera();
+    if (!opened || !$('live').checked) { stopLive(); return; }
+  }
+  $('view-state').textContent = demoMode ? 'רציף · הדגמה' : 'זיהוי רציף';
+  void identify();
+});
+$('choose').addEventListener('click', () => { $('file-input').value = ''; $('file-input').click(); });
+$('file-input').addEventListener('change', () => {
+  const file = $('file-input').files[0]; if (!file) return;
+  if (!file.type.startsWith('image/')) { showError('הקובץ אינו תמונה', 'בחרו תמונה מהגלריה.', 'Unsupported image type'); return; }
+  stopLive(); generation++; stopCamera(); sourceType = null; updateControls();
+  const selected = ++selection;
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
+  imageUrl = URL.createObjectURL(file);
+  clearResult('טוען את התמונה…');
+  photo.onload = () => {
+    if (selected !== selection) return;
+    sourceType = 'image'; photo.hidden = false;
+    $('placeholder').classList.add('hidden');
+    $('camera-name').textContent = 'תמונה מהגלריה';
+    $('view-bottom').textContent = demoMode ? 'מצב הדגמה — תוצאות מדומות' : 'הריבוע שבמסך הוא התמונה למודל';
+    $('app-error').hidden = true; updateControls();
+    if (ready) void identify(); else toast('התמונה מוכנה. צריך לטעון מודל כדי לזהות אותה.');
+  };
+  photo.onerror = () => { if (selected === selection) showError('התמונה לא נפתחה', 'נסו תמונת JPEG או PNG. ייתכן שפורמט התמונה אינו נתמך בדפדפן.', 'Image decoding failed'); };
+  photo.src = imageUrl;
+});
+$('test-button').addEventListener('click', () => {
+  const expanded = $('test-button').getAttribute('aria-expanded') === 'true';
+  $('test-button').setAttribute('aria-expanded', String(!expanded));
+  $('probabilities').hidden = expanded;
+});
+$('retry').addEventListener('click', () => { void loadModel(); });
+$('demo').addEventListener('click', () => {
+  generation++; stopLive(); demoMode = true; ready = true; labels = ['dan','yonatan'];
+  $('model-panel').hidden = true; $('demo-warning').hidden = false;
+  $('badge').textContent = 'הדגמה'; $('view-bottom').textContent = 'מצב הדגמה — תוצאות מדומות';
+  clearResult('אפשר לנסות צילום וזיהוי רציף עם תוצאות מדומות.'); updateControls();
+});
+$('dismiss-error').addEventListener('click', () => { $('app-error').hidden = true; });
+function pause() {
+  generation++; selection++; stopLive(); stopCamera();
+  if (sourceType === 'video') { sourceType = null; showPlaceholder('המצלמה מושהית', 'לחצו על הפעל מצלמה כדי להמשיך.'); }
+  updateControls();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+window.addEventListener('pagehide', () => { pause(); clearTimeout(toastTimer); if (imageUrl) URL.revokeObjectURL(imageUrl); });
+void loadModel();
+
+</script>
+</body>
+</html>
